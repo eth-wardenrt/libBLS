@@ -24,9 +24,11 @@
 #ifndef LIBBLS_TEPRIVATEKEYSHARE_H
 #define LIBBLS_TEPRIVATEKEYSHARE_H
 
-#include "threshold_encryption.h"
+#include "TEDataSingleton.h"
+#include <threshold_encryption/threshold_encryption.h>
 
 class TEPrivateKeyShare {
+
     encryption::element_wrapper  privateKey;
 
     size_t totalSigners;
@@ -40,9 +42,13 @@ public:
 
     encryption::element_wrapper decrypt(encryption::Ciphertext& cipher);
 
+    std::string toString();
+
     size_t getSignerIndex() const;
 
     encryption::element_wrapper getPrivateKey() const;
+
+    ~TEPrivateKeyShare();
 };
 
 
