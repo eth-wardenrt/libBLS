@@ -24,6 +24,8 @@
 #pragma once
 
 #include <libff/algebra/fields/fp.hpp>
+#include <pbc/pbc.h>
+#include <memory>
 
 const mp_size_t bitcount = 512;
 const mp_size_t num_limbs = (bitcount + GMP_NUMB_BITS - 1) / GMP_NUMB_BITS;
@@ -33,3 +35,7 @@ extern libff::bigint<num_limbs> modulus;
 using type_a_Fq = libff::Fp_model<num_limbs, modulus>;
 
 void MpzSquareRoot(mpz_t ret_val, mpz_t x);
+
+std::string ElementZrToString(element_t el);
+
+std::shared_ptr<std::vector<std::string>> ElementG1ToString(element_t el);
