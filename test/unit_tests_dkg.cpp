@@ -21,7 +21,12 @@
   @date 2019
 */
 
-
+#include <bls/BLSPrivateKeyShare.h>
+#include <bls/BLSSigShareSet.h>
+#include <bls/BLSSignature.h>
+#include <bls/BLSPublicKey.h>
+#include <bls/BLSPrivateKey.h>
+#include <bls/BLSutils.cpp>
 #include <dkg/dkg.h>
 
 #include <cstdlib>
@@ -32,12 +37,6 @@
 #include <libff/algebra/curves/alt_bn128/alt_bn128_pp.hpp>
 #include <libff/algebra/exponentiation/exponentiation.hpp>
 
-#include "bls/BLSPrivateKeyShare.h"
-#include "bls/BLSSigShareSet.h"
-#include "bls/BLSSignature.h"
-#include "bls/BLSPublicKey.h"
-#include "bls/BLSPrivateKey.h"
-#include "bls/BLSutils.cpp"
 
 #define BOOST_TEST_MODULE
 
