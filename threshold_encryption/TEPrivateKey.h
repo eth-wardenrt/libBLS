@@ -25,13 +25,11 @@
 #define LIBBLS_TEPRIVATEKEY_H
 
 #include <threshold_encryption/threshold_encryption.h>
+#include <threshold_encryption/TEBase.h>
 
-class TEPrivateKey {
+class TEPrivateKey : public TEBase {
 private:
     libff::alt_bn128_Fr privateKey;
-
-    size_t requiredSigners;
-    size_t totalSigners;
 
 public:
     TEPrivateKey( std::shared_ptr< std::string > _key_str_ptr, size_t _requiredSigners,
