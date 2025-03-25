@@ -29,15 +29,14 @@
 
 namespace libBLS {
 
-class TEPrivateKey : public TEBase {
+class TEPrivateKey {
 private:
     libff::alt_bn128_Fr privateKey;
 
 public:
-    TEPrivateKey(
-        std::shared_ptr< std::string > _keyStrPtr, size_t _requiredSigners, size_t _totalSigners );
+    TEPrivateKey( std::shared_ptr< std::string > _keyStrPtr );
 
-    TEPrivateKey( libff::alt_bn128_Fr _skey, size_t _requiredSigners, size_t _totalSigners );
+    TEPrivateKey( libff::alt_bn128_Fr _skey );
 
     std::string toString() const;
 
